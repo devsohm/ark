@@ -1,0 +1,709 @@
+{
+	"description": "Behavior areas linked to owned tests. A passing area means its listed tests passed, not that every possible case is covered.",
+	"packages": [
+		{
+			"name": "@ark/telemetry",
+			"directory": "packages/telemetry",
+			"areas": [
+				{
+					"behavior": "span lifecycle, typed schemas and disabled instrumentation",
+					"tests": [
+						"packages/telemetry/test/telemetry.test.ts",
+						"packages/telemetry/test/schema-context.test.ts",
+						"packages/telemetry/test/passive-failures.test.ts",
+						"packages/telemetry/test/attribute-keys.test.ts"
+					]
+				},
+				{
+					"behavior": "metrics and cross-process propagation",
+					"tests": ["packages/telemetry/test/metrics.test.ts", "packages/telemetry/test/query-boundaries.test.ts"]
+				},
+				{
+					"behavior": "in-memory trace query and propagation contracts",
+					"tests": ["packages/telemetry/test/store.test.ts", "packages/telemetry/test/store-backends.test.ts"]
+				}
+			]
+		},
+		{
+			"name": "@ark/core",
+			"directory": "packages/core",
+			"areas": [
+				{
+					"behavior": "JSON validation, tracked revisions, arrays, operation encoding and replay",
+					"tests": [
+						"packages/core/test/append-text.test.ts",
+						"packages/core/test/compact-wire-paths.test.ts",
+						"packages/core/test/draft-types.test.ts",
+						"packages/core/test/json-admission-boundaries.test.ts",
+						"packages/core/test/json-changes-append-path-resolution.test.ts",
+						"packages/core/test/json-changes-application-contracts.test.ts",
+						"packages/core/test/json-changes-array-layout.test.ts",
+						"packages/core/test/json-changes-array-lifecycle.test.ts",
+						"packages/core/test/json-changes-batched-model.test.ts",
+						"packages/core/test/json-changes-boundaries.test.ts",
+						"packages/core/test/json-changes-detached-placements.test.ts",
+						"packages/core/test/json-changes-equal-replacements.test.ts",
+						"packages/core/test/json-changes-model.test.ts",
+						"packages/core/test/json-changes-operation-budgets.test.ts",
+						"packages/core/test/json-changes-preparation-lifetimes.test.ts",
+						"packages/core/test/json-changes-protocol-validation.test.ts",
+						"packages/core/test/json-changes-scale-lifecycle.test.ts",
+						"packages/core/test/json-changes-trusted-application-contracts.test.ts",
+						"packages/core/test/json-changes-wire-sequences.test.ts",
+						"packages/core/test/json-changes.test.ts",
+						"packages/core/test/json.test.ts",
+						"packages/core/test/pending.test.ts",
+						"packages/core/test/replay-model.test.ts"
+					]
+				},
+				{
+					"behavior": "context values, cancellation propagation and listener cleanup",
+					"tests": ["packages/core/test/context.test.ts"]
+				},
+				{
+					"behavior": "bounded output, UTF-8 decoding and paced progress",
+					"tests": [
+						"packages/core/test/output-boundaries.test.ts",
+						"packages/core/test/output.test.ts",
+						"packages/core/test/progress-clock-lifecycle.test.ts"
+					]
+				},
+				{
+					"behavior": "SQLite adapters, migrations, read-only access and operation ordering",
+					"tests": [
+						"packages/core/test/readonly-sqlite.test.ts",
+						"packages/core/test/sqlite-cloudflare.test.ts",
+						"packages/core/test/sqlite-migrations.test.ts",
+						"packages/core/test/sqlite-operation-queue.test.ts",
+						"packages/core/test/sqlite.test.ts"
+					]
+				},
+				{
+					"behavior": "watch attachment, cancellation and closing",
+					"tests": ["packages/core/test/watch-lifecycle.test.ts"]
+				},
+				{
+					"behavior": "shared Store records, owner claims, schema migration, grouped commits and archives",
+					"tests": [
+						"packages/core/test/column-set-input-snapshot.test.ts",
+						"packages/core/test/host-table-columns.test.ts",
+						"packages/core/test/query-contracts.test.ts",
+						"packages/core/test/query-index-candidates.test.ts",
+						"packages/core/test/query-key-identities.test.ts",
+						"packages/core/test/query-language.test.ts",
+						"packages/core/test/query-rebinding-refusals.test.ts",
+						"packages/core/test/sql-statement-boundaries.test.ts",
+						"packages/core/test/store-declaration-boundaries.test.ts",
+						"packages/core/test/store-document-integrity.test.ts",
+						"packages/core/test/store-engine.test.ts",
+						"packages/core/test/store-export-failure.test.ts",
+						"packages/core/test/store-expression-behavior.test.ts",
+						"packages/core/test/store-import-boundaries.test.ts",
+						"packages/core/test/store-input-failures.test.ts",
+						"packages/core/test/store-outbox-mode.test.ts",
+						"packages/core/test/store-owner-adapter.test.ts",
+						"packages/core/test/store-record-validation.test.ts",
+						"packages/core/test/store-replication.test.ts",
+						"packages/core/test/store-rows.test.ts",
+						"packages/core/test/store-runtime.test.ts",
+						"packages/core/test/store-schema.test.ts",
+						"packages/core/test/store-series.test.ts",
+						"packages/core/test/store-settled.test.ts",
+						"packages/core/test/store-table.test.ts",
+						"packages/core/test/store-version-and-empty-reads.test.ts",
+						"packages/core/test/table-evolution.test.ts",
+						"packages/core/test/table-evolve-option-snapshots.test.ts",
+						"packages/core/test/table-history-boundaries.test.ts",
+						"packages/core/test/table-scalar-contracts.test.ts"
+					]
+				},
+				{
+					"behavior": "shared schemas, contract declarations and validation diagnostics",
+					"tests": [
+						"packages/core/test/admission-contracts.test.ts",
+						"packages/core/test/contract-adapter-admission.test.ts",
+						"packages/core/test/contract-declaration-boundaries.test.ts",
+						"packages/core/test/error-cause-boundaries.test.ts",
+						"packages/core/test/event-contracts.test.ts",
+						"packages/core/test/host-address-keys.test.ts",
+						"packages/core/test/identity-field-boundaries.test.ts",
+						"packages/core/test/keyed-schema-mapping.test.ts",
+						"packages/core/test/operation-input-boundaries.test.ts",
+						"packages/core/test/permission-contract-boundaries.test.ts",
+						"packages/core/test/referenced-schema-diagnostics.test.ts",
+						"packages/core/test/schema-js-boundaries.test.ts",
+						"packages/core/test/schema-root-diagnostics.test.ts",
+						"packages/core/test/schema-value-boundaries.test.ts"
+					]
+				},
+				{
+					"behavior": "observable state, source lifetimes and live query delivery",
+					"tests": [
+						"packages/core/test/batch-state-frames.test.ts",
+						"packages/core/test/live-query-superseded-results.test.ts",
+						"packages/core/test/source-retirement-lifetimes.test.ts"
+					]
+				},
+				{
+					"behavior": "standalone Store ownership, archives, migrations, query lifetimes, schema adaptation, observers and cache disposal",
+					"tests": [
+						"packages/core/test/address-archive-lifecycle.test.ts",
+						"packages/core/test/address-data-migrations.test.ts",
+						"packages/core/test/archive-input-cleanup.test.ts",
+						"packages/core/test/archive-record-validation.test.ts",
+						"packages/core/test/batch-listener-errors.test.ts",
+						"packages/core/test/cancellation-identity.test.ts",
+						"packages/core/test/cancelled-wait-rejection.test.ts",
+						"packages/core/test/canonical-values.test.ts",
+						"packages/core/test/contract-readers.test.ts",
+						"packages/core/test/contract-versions.test.ts",
+						"packages/core/test/empty-archives.test.ts",
+						"packages/core/test/error-envelopes.test.ts",
+						"packages/core/test/observable-sources.test.ts",
+						"packages/core/test/outbox-envelope-snapshot.test.ts",
+						"packages/core/test/permission-cache-lifetimes.test.ts",
+						"packages/core/test/query-index-recovery.test.ts",
+						"packages/core/test/query-observation-lifecycle.test.ts",
+						"packages/core/test/query-operation-boundaries.test.ts",
+						"packages/core/test/scalar-row-errors.test.ts",
+						"packages/core/test/schema-boundaries.test.ts",
+						"packages/core/test/schema-diagnostics.test.ts",
+						"packages/core/test/shared-errors.test.ts",
+						"packages/core/test/shared-storage-boundaries.test.ts",
+						"packages/core/test/source-subscriptions.test.ts",
+						"packages/core/test/store-adapter-boundaries.test.ts",
+						"packages/core/test/store-failure-boundaries.test.ts",
+						"packages/core/test/store-query.test.ts",
+						"packages/core/test/store-reads.test.ts",
+						"packages/core/test/table-json-lifecycle.test.ts",
+						"packages/core/test/table-option-snapshots.test.ts",
+						"packages/core/test/telemetry-metrics.test.ts",
+						"packages/core/test/uncertain-store-shutdown.test.ts",
+						"packages/core/test/watch-lifecycles.test.ts",
+						"packages/core/test/store-list-pages.test.ts"
+					]
+				}
+			]
+		},
+		{
+			"name": "@ark/ai",
+			"directory": "packages/ai",
+			"areas": [
+				{
+					"behavior": "prompt cache retention, replay safety, refresh timing and cost decisions",
+					"tests": ["packages/ai/test/cache-warming.test.ts"]
+				},
+				{
+					"behavior": "catalogs, registration, authentication and refresh races",
+					"tests": [
+						"packages/ai/test/models.test.ts",
+						"packages/ai/test/provider-dispatch.test.ts",
+						"packages/ai/test/identity-forwarding.test.ts",
+						"packages/ai/test/model-lifecycle.test.ts",
+						"packages/ai/test/strict-tool-limits.test.ts",
+						"packages/ai/test/registration.test.ts",
+						"packages/ai/test/catalog.test.ts",
+						"packages/ai/test/qwen-plans.test.ts",
+						"packages/ai/test/catalog-boundaries.test.ts",
+						"packages/ai/test/provider-auth.test.ts",
+						"packages/ai/test/environment-credentials.test.ts",
+						"packages/ai/test/device-auth-contract.test.ts",
+						"packages/ai/test/lazy-factory-contract.test.ts",
+						"packages/ai/test/codex-login.test.ts",
+						"packages/ai/test/codex-login-boundaries.test.ts",
+						"packages/ai/test/oauth-flows.test.ts",
+						"packages/ai/test/oauth-callback-server-error.test.ts",
+						"packages/ai/test/anthropic-login-boundaries.test.ts",
+						"packages/ai/test/catalog-auth.test.ts",
+						"packages/ai/test/credential-store-lifecycle.test.ts",
+						"packages/ai/test/auth-resolution.test.ts",
+						"packages/ai/test/entrypoints.test.ts",
+						"packages/ai/test/export-boundaries.test.ts",
+						"packages/ai/test/compat-dispatch.test.ts",
+						"packages/ai/test/cli-auth.test.ts",
+						"packages/ai/test/provider-routing.test.ts",
+						"packages/ai/test/http-proxy.test.ts",
+						"packages/ai/test/proxy-rule-boundaries.test.ts",
+						"packages/ai/test/auth-input-boundaries.test.ts",
+						"packages/ai/test/copilot-catalog-policy.test.ts",
+						"packages/ai/test/copilot-oauth-boundaries.test.ts",
+						"packages/ai/test/device-response-contracts.test.ts",
+						"packages/ai/test/abort-event-contracts.test.ts",
+						"packages/ai/test/auth-refresh-admission.test.ts",
+						"packages/ai/test/claude-canonical-catalog.test.ts",
+						"packages/ai/test/copilot-decisions.test.ts"
+					]
+				},
+				{
+					"behavior": "provider request and stream contracts",
+					"tests": [
+						"packages/ai/test/anthropic.test.ts",
+						"packages/ai/test/anthropic-terminal-cancellation.test.ts",
+						"packages/ai/test/anthropic-request-boundaries.test.ts",
+						"packages/ai/test/responses.test.ts",
+						"packages/ai/test/responses-stream-boundaries.test.ts",
+						"packages/ai/test/completions.test.ts",
+						"packages/ai/test/streaming-json-boundaries.test.ts",
+						"packages/ai/test/json-prefix-contracts.test.ts",
+						"packages/ai/test/codex.test.ts",
+						"packages/ai/test/codex-socket-lifecycle.test.ts",
+						"packages/ai/test/google.test.ts",
+						"packages/ai/test/google-fetch.test.ts",
+						"packages/ai/test/google-legacy-schema-and-retry.test.ts",
+						"packages/ai/test/google-contracts.test.ts",
+						"packages/ai/test/google-tool-routing.test.ts",
+						"packages/ai/test/google-response.test.ts",
+						"packages/ai/test/bedrock.test.ts",
+						"packages/ai/test/azure-responses.test.ts",
+						"packages/ai/test/mistral.test.ts",
+						"packages/ai/test/mistral-history.test.ts",
+						"packages/ai/test/wire.test.ts",
+						"packages/ai/test/tool-history.test.ts",
+						"packages/ai/test/request-encoding.test.ts",
+						"packages/ai/test/legacy-thinking-format.test.ts",
+						"packages/ai/test/responses-replay.test.ts",
+						"packages/ai/test/codex-protocol-boundaries.test.ts",
+						"packages/ai/test/multimodal-request-contracts.test.ts",
+						"packages/ai/test/provider-loading.test.ts",
+						"packages/ai/test/transcript-redefinitions.test.ts",
+						"packages/ai/test/bedrock-transcript-contracts.test.ts",
+						"packages/ai/test/mistral-stream-contracts.test.ts",
+						"packages/ai/test/mistral-strict-controls.test.ts",
+						"packages/ai/test/codex-history-recovery.test.ts",
+						"packages/ai/test/gpt-6-2-models.test.ts",
+						"packages/ai/test/responses-event-ordering.test.ts",
+						"packages/ai/test/bedrock-native-boundaries.test.ts",
+						"packages/ai/test/provider-empty-controls.test.ts",
+						"packages/ai/test/model-capability-transition.test.ts",
+						"packages/ai/test/provider-capability-payloads.test.ts",
+						"packages/ai/test/browser-runtime.test.ts",
+						"packages/ai/test/mistral-response-cancellation.test.ts",
+						"packages/ai/test/compat-cloudflare-credentials.test.ts",
+						"packages/ai/test/provider-message-replay.test.ts",
+						"packages/ai/test/completions-frame-boundaries.test.ts",
+						"packages/ai/test/completions-history-boundaries.test.ts",
+						"packages/ai/test/codex-cache-ownership.test.ts",
+						"packages/ai/test/mistral-transport-boundaries.test.ts",
+						"packages/ai/test/response-observers.test.ts",
+						"packages/ai/test/stream-fragmentation.test.ts",
+						"packages/ai/test/sse.test.ts",
+						"packages/ai/test/openrouter-finish-reason.test.ts"
+					]
+				},
+				{
+					"behavior": "retry, overflow, validation and accounting",
+					"tests": [
+						"packages/ai/test/provider-retry.test.ts",
+						"packages/ai/test/retry.test.ts",
+						"packages/ai/test/request-overflow.test.ts",
+						"packages/ai/test/tool-validation.test.ts",
+						"packages/ai/test/schema-alternatives.test.ts",
+						"packages/ai/test/request-telemetry.test.ts",
+						"packages/ai/test/sampling-options.test.ts",
+						"packages/ai/test/provider-boundaries.test.ts",
+						"packages/ai/test/constrained-inputs.test.ts",
+						"packages/ai/test/stream-and-retry-lifecycle.test.ts",
+						"packages/ai/test/stream-registration-failures.test.ts",
+						"packages/ai/test/sleep-cancellation.test.ts",
+						"packages/ai/test/schema-tuple-boundaries.test.ts",
+						"packages/ai/test/retry-optional-hooks.test.ts",
+						"packages/ai/test/retry-without-observers.test.ts",
+						"packages/ai/test/public-value-boundaries.test.ts",
+						"packages/ai/test/schema-resource-contracts.test.ts",
+						"packages/ai/test/legacy-string-patterns.test.ts",
+						"packages/ai/test/complete-tool-telemetry.test.ts",
+						"packages/ai/test/legacy-property-patterns.test.ts",
+						"packages/ai/test/unicode-property-patterns.test.ts",
+						"packages/ai/test/validation-diagnostics.test.ts"
+					]
+				},
+				{
+					"behavior": "image, classifier and deferred model paths",
+					"tests": [
+						"packages/ai/test/images.test.ts",
+						"packages/ai/test/image-response-accounting.test.ts",
+						"packages/ai/test/classifiers.test.ts",
+						"packages/ai/test/classifier-images.test.ts",
+						"packages/ai/test/llama-classifier-lifecycle.test.ts",
+						"packages/ai/test/classifier-http-lifecycle.test.ts",
+						"packages/ai/test/faux.test.ts",
+						"packages/ai/test/lazy.test.ts",
+						"packages/ai/test/compiled-file-loaders.test.ts",
+						"packages/ai/test/lazy-deferred.test.ts",
+						"packages/ai/test/system-one-answers.test.ts",
+						"packages/ai/test/faux-response-lifetimes.test.ts"
+					]
+				},
+				{
+					"behavior": "canonical JSON classification, malformed answers, usage accounting and lazy provider composition",
+					"tests": ["packages/ai/test/ark-decision.test.ts"]
+				},
+				{
+					"behavior": "initial Codex effort, history reconstruction and changed-level updates",
+					"tests": ["packages/ai/test/codex-effort-baseline.test.ts"]
+				},
+				{
+					"behavior": "retained reasoning metadata, opaque replay and interrupted stream recovery",
+					"tests": ["packages/ai/test/reasoning-replay-state.test.ts"]
+				},
+				{
+					"behavior": "native image requests, malformed provider responses and image-token billing",
+					"tests": ["packages/ai/test/ark-image.test.ts", "packages/ai/test/image-provider-failures.test.ts"]
+				}
+			]
+		},
+		{
+			"name": "@ark/codemode",
+			"directory": "packages/codemode",
+			"areas": [
+				{
+					"behavior": "source parsing and schema declarations",
+					"tests": [
+						"packages/codemode/test/source-declarations.test.ts",
+						"packages/codemode/test/schema-boundaries.test.ts"
+					]
+				},
+				{
+					"behavior": "VM execution, tools, replay, cancellation and lifetime",
+					"tests": [
+						"packages/codemode/test/sandbox.test.ts",
+						"packages/codemode/test/invocation-lifecycle.test.ts",
+						"packages/codemode/test/admission-and-delivery.test.ts",
+						"packages/codemode/test/execution-contract.test.ts",
+						"packages/codemode/test/runtime-limits.test.ts",
+						"packages/codemode/test/worker-entrypoint.test.ts"
+					]
+				},
+				{
+					"behavior": "inline and remote execution boundaries",
+					"tests": [
+						"packages/codemode/test/portable-contract.test.ts",
+						"packages/codemode/test/remote-boundaries.test.ts",
+						"packages/codemode/test/runtime-failures.test.ts",
+						"packages/codemode/test/vm-delivery.test.ts",
+						"packages/codemode/test/cloudflare-adapter.test.ts"
+					]
+				}
+			]
+		},
+		{
+			"name": "@ark/durable",
+			"directory": "packages/durable",
+			"areas": [
+				{
+					"behavior": "records, documents, forks, transactions and backend recovery",
+					"tests": [
+						"packages/durable/test/session.test.ts",
+						"packages/durable/test/session-close-boundaries.test.ts",
+						"packages/durable/test/session-deferred-boundaries.test.ts",
+						"packages/durable/test/deferred-timer-failure.test.ts",
+						"packages/durable/test/session-late-timers.test.ts",
+						"packages/durable/test/record-cache-lifecycle.test.ts",
+						"packages/durable/test/document-history-boundaries.test.ts",
+						"packages/durable/test/transaction-boundaries.test.ts",
+						"packages/durable/test/grouped-commits.test.ts",
+						"packages/durable/test/writer-outcome-boundaries.test.ts",
+						"packages/durable/test/session-backpressure.test.ts",
+						"packages/durable/test/session-tasks.test.ts",
+						"packages/durable/test/storage.test.ts",
+						"packages/durable/test/conformance.test.ts",
+						"packages/durable/test/storage-benchmark-inputs.test.ts",
+						"packages/durable/test/process-recovery.test.ts",
+						"packages/durable/test/after-run-process-recovery.test.ts",
+						"packages/durable/test/document-checkpoints.test.ts",
+						"packages/durable/test/live-state-migration.test.ts",
+						"packages/durable/test/jsonl.test.ts",
+						"packages/durable/test/sqlite-session.test.ts",
+						"packages/durable/test/interrupted-generation.test.ts",
+						"packages/durable/test/fork-transactions.test.ts",
+						"packages/durable/test/session-visibility-contracts.test.ts",
+						"packages/durable/test/session-membership-failure.test.ts",
+						"packages/durable/test/indexeddb-availability-contracts.test.ts",
+						"packages/durable/test/indexeddb-integrity.test.ts",
+						"packages/durable/test/browser-session.test.ts",
+						"packages/durable/test/deferred-admission-failure.test.ts",
+						"packages/durable/test/progress-storage-failure.test.ts",
+						"packages/durable/test/storage-text-boundaries.test.ts",
+						"packages/durable/test/document-input-contracts.test.ts",
+						"packages/durable/test/conversation-tail-retention.test.ts",
+						"packages/durable/test/view-window-validation.test.ts",
+						"packages/durable/test/view-attachment-cancellation.test.ts"
+					]
+				},
+				{
+					"behavior": "tasks, scheduling, ownership and timers",
+					"tests": [
+						"packages/durable/test/scheduler.test.ts",
+						"packages/durable/test/scheduler-queued-commit-close.test.ts",
+						"packages/durable/test/signals.test.ts",
+						"packages/durable/test/signal-lifecycle.test.ts",
+						"packages/durable/test/scheduler-publication-races.test.ts",
+						"packages/durable/test/scheduler-wake-publication.test.ts",
+						"packages/durable/test/scheduler-recovery-boundaries.test.ts",
+						"packages/durable/test/scheduler-host-boundaries.test.ts",
+						"packages/durable/test/ownership-storage-failure.test.ts",
+						"packages/durable/test/scheduler-timers.test.ts",
+						"packages/durable/test/task-graph-boundaries.test.ts",
+						"packages/durable/test/scheduler-definition-lifecycle.test.ts",
+						"packages/durable/test/task-runtime-boundaries.test.ts",
+						"packages/durable/test/timers.test.ts",
+						"packages/durable/test/tool-task.test.ts",
+						"packages/durable/test/task-watch-shutdown.test.ts",
+						"packages/durable/test/tool-fault-cleanup.test.ts",
+						"packages/durable/test/tool-agent-failures.test.ts",
+						"packages/durable/test/bash-long-line.test.ts",
+						"packages/durable/test/tool-parking.test.ts",
+						"packages/durable/test/tool-nested-contracts.test.ts",
+						"packages/durable/test/tool-hook-boundaries.test.ts",
+						"packages/durable/test/join-policies.test.ts",
+						"packages/durable/test/scheduler-inbox-cancellation.test.ts",
+						"packages/durable/test/answered-restart-limit.test.ts",
+						"packages/durable/test/generation-migration.test.ts",
+						"packages/durable/test/scheduler-agent-lifecycle.test.ts",
+						"packages/durable/test/generation-checkpoint-deadlines.test.ts",
+						"packages/durable/test/definition-timer-boundaries.test.ts",
+						"packages/durable/test/signal-definition-contracts.test.ts",
+						"packages/durable/test/signal-retry-recovery.test.ts",
+						"packages/durable/test/task-watch-opening.test.ts"
+					]
+				},
+				{
+					"behavior": "task trace links, optional instrumentation, metric failures and durable admission metadata",
+					"tests": ["packages/durable/test/telemetry.test.ts"]
+				},
+				{
+					"behavior": "conversation and session usage totals, optional counters and detached results",
+					"tests": [
+						"packages/durable/test/usage-aggregation.test.ts",
+						"packages/durable/test/usage-optional-fields.test.ts"
+					]
+				},
+				{
+					"behavior": "agent events, configuration and compaction",
+					"tests": [
+						"packages/durable/test/conversation-watch.test.ts",
+						"packages/durable/test/runtime-state.test.ts",
+						"packages/durable/test/agent-configuration-contracts.test.ts",
+						"packages/durable/test/context-edit-contracts.test.ts",
+						"packages/durable/test/runtime-host-lifecycle.test.ts",
+						"packages/durable/test/recovery-settings.test.ts",
+						"packages/durable/test/compaction-lifecycle.test.ts",
+						"packages/durable/test/compaction-cut-boundaries.test.ts",
+						"packages/durable/test/generation-lifecycle.test.ts",
+						"packages/durable/test/streamed-state.test.ts",
+						"packages/durable/test/tool-search.test.ts",
+						"packages/durable/test/automatic-compaction.test.ts",
+						"packages/durable/test/generation-hooks.test.ts",
+						"packages/durable/test/generation-controls.test.ts",
+						"packages/durable/test/compaction-failures.test.ts",
+						"packages/durable/test/model-instructions.test.ts",
+						"packages/durable/test/generation-boundaries.test.ts",
+						"packages/durable/test/generation-progress-failures.test.ts",
+						"packages/durable/test/scheduler-outcome-recovery.test.ts",
+						"packages/durable/test/partial-event-lifetimes.test.ts",
+						"packages/durable/test/compaction-checkpoint-deadline.test.ts",
+						"packages/durable/test/response-error-retention.test.ts",
+						"packages/durable/test/compaction-settings.test.ts",
+						"packages/durable/test/tool-progress-failure.test.ts"
+					]
+				},
+				{
+					"behavior": "tools, environments, watches and Code Mode integration",
+					"tests": [
+						"packages/durable/test/bash.test.ts",
+						"packages/durable/test/environment.test.ts",
+						"packages/durable/test/node-environment.test.ts",
+						"packages/durable/test/env-conformance-output-accounting.test.ts",
+						"packages/durable/test/file-handle-cleanup.test.ts",
+						"packages/durable/test/directory-enumeration.test.ts",
+						"packages/durable/test/shell-output-lifecycle.test.ts",
+						"packages/durable/test/shell-spill-write-failure.test.ts",
+						"packages/durable/test/shell-platform-boundaries.test.ts",
+						"packages/durable/test/search.test.ts",
+						"packages/durable/test/images.test.ts",
+						"packages/durable/test/image-worker-protocol.test.ts",
+						"packages/durable/test/image-processing.test.ts",
+						"packages/durable/test/image-fitting.test.ts",
+						"packages/durable/test/image-format-boundaries.test.ts",
+						"packages/durable/test/exif-metadata.test.ts",
+						"packages/durable/test/codemode.test.ts",
+						"packages/durable/test/codemode-integration.test.ts",
+						"packages/durable/test/model-instructions.test.ts",
+						"packages/durable/test/codemode-recovery.test.ts",
+						"packages/durable/test/codemode-storage-failure.test.ts",
+						"packages/durable/test/codemode-bridge.test.ts",
+						"packages/durable/test/watch-context.test.ts",
+						"packages/durable/test/watch-rescan.test.ts",
+						"packages/durable/test/file-tools.test.ts",
+						"packages/durable/test/edit-replacements.test.ts",
+						"packages/durable/test/script-services.test.ts",
+						"packages/durable/test/script-recovery.test.ts",
+						"packages/durable/test/script-resume-boundaries.test.ts",
+						"packages/durable/test/script-output-files.test.ts",
+						"packages/durable/test/windows-native.test.ts",
+						"packages/durable/test/shell-discovery-contracts.test.ts",
+						"packages/durable/test/output-truncation-contracts.test.ts",
+						"packages/durable/test/shell-tool-boundaries.test.ts",
+						"packages/durable/test/read-tool-lifetimes.test.ts",
+						"packages/durable/test/tool-park-lifecycle.test.ts",
+						"packages/durable/test/shell-input-close.test.ts",
+						"packages/durable/test/codemode-output-contracts.test.ts",
+						"packages/durable/test/codemode-output-values.test.ts",
+						"packages/durable/test/discovery-input-boundaries.test.ts",
+						"packages/durable/test/env-conformance-failure-lifetimes.test.ts",
+						"packages/durable/test/tool-nested-contracts.test.ts"
+					]
+				},
+				{
+					"behavior": "atomic admission, run settlement, session observers, conversation windows and registry observation",
+					"tests": [
+						"packages/durable/test/atomic-submission.test.ts",
+						"packages/durable/test/run-lifecycle.test.ts",
+						"packages/durable/test/waiter-lifecycle.test.ts",
+						"packages/durable/test/hook-decisions.test.ts",
+						"packages/durable/test/session-observers.test.ts",
+						"packages/durable/test/session-publication-scope.test.ts",
+						"packages/durable/test/document-observation-lifecycle.test.ts",
+						"packages/durable/test/conversation-window.test.ts",
+						"packages/durable/test/registry-reader.test.ts",
+						"packages/durable/test/registry-snapshots.test.ts",
+						"packages/durable/test/generation-detached-checkpoints.test.ts",
+						"packages/durable/test/interrupted-generation.test.ts",
+						"packages/durable/test/scheduler-overlapping-cancellation.test.ts"
+					]
+				},
+				{
+					"behavior": "shared Store storage conformance, isolated runtimes, committed task recovery, reopening, ownership and request errors",
+					"tests": ["packages/durable/test/store-storage.test.ts", "packages/durable/test/store-query-records.test.ts"]
+				},
+				{
+					"behavior": "queued input retention through abort, explicit withdrawal and failed-run policy",
+					"tests": [
+						"packages/durable/test/submission-lifecycle.test.ts",
+						"packages/durable/test/scheduler-inbox-cancellation.test.ts"
+					]
+				},
+				{
+					"behavior": "conversation observer failure isolation, watch cleanup and frame replay",
+					"tests": [
+						"packages/durable/test/conversation-observer-failures.test.ts",
+						"packages/durable/test/graph-listener-errors.test.ts"
+					]
+				},
+				{
+					"behavior": "transaction task identity, terminal ownership and forgotten asynchronous work",
+					"tests": ["packages/durable/test/transaction-task-boundaries.test.ts"]
+				},
+				{
+					"behavior": "journal recovery ordering, cross-file confirmations, torn tails, failed sidecar writes, grouped replacements and reclamation",
+					"tests": [
+						"packages/durable/test/jsonl-recovery-boundaries.test.ts",
+						"packages/durable/test/jsonl-commit-lifecycle.test.ts"
+					]
+				},
+				{
+					"behavior": "mutable ID updates, atomic ownership conflicts, task filters and ordered pagination, cursor refusal, retired document history and bounded fork ancestry across five storage backends",
+					"tests": ["packages/durable/test/storage-query-boundaries.test.ts"]
+				},
+				{
+					"behavior": "recovered tool restart limits, abandoned and unoffered calls, wake safety, invalid gate deadlines, cancellation and effect suppression",
+					"tests": [
+						"packages/durable/test/tool-restored-outcomes.test.ts",
+						"packages/durable/test/tool-parking.test.ts"
+					]
+				},
+				{
+					"behavior": "idle context retention, timer cancellation, declined background timers and cache reconstruction",
+					"tests": [
+						"packages/durable/test/context-retention-lifecycle.test.ts",
+						"packages/durable/test/context-concurrent-append.test.ts"
+					]
+				},
+				{
+					"behavior": "native file-watcher repair, resource exhaustion, polling fallback, callback isolation and directory bounds",
+					"tests": ["packages/durable/test/file-watcher-failures.test.ts"]
+				}
+			]
+		},
+		{
+			"name": "@ark/environments",
+			"directory": "packages/environments",
+			"areas": [
+				{
+					"behavior": "connection framing, retry, process loss and stale handles",
+					"tests": [
+						"packages/environments/test/connection.test.ts",
+						"packages/environments/test/custom-transport.test.ts",
+						"packages/environments/test/protocol-boundaries.test.ts"
+					]
+				},
+				{
+					"behavior": "filesystem and shell conformance, transfers and error mapping",
+					"tests": [
+						"packages/environments/test/environment.test.ts",
+						"packages/environments/test/remote-paths.test.ts",
+						"packages/environments/test/reader-lifecycle.test.ts",
+						"packages/environments/test/read-cancellation.test.ts",
+						"packages/environments/test/transfers.test.ts",
+						"packages/environments/test/errors.test.ts",
+						"packages/environments/test/filesystem-boundaries.test.ts",
+						"packages/environments/test/operation-lifecycle.test.ts",
+						"packages/environments/test/environment-lifecycle.test.ts",
+						"packages/environments/test/transfer-failures.test.ts",
+						"packages/environments/test/remote-acceptance-cli.test.ts"
+					]
+				},
+				{
+					"behavior": "terminal lifecycle and watcher recovery",
+					"tests": [
+						"packages/environments/test/terminal.test.ts",
+						"packages/environments/test/watch-recovery.test.ts",
+						"packages/environments/test/watch-events.test.ts",
+						"packages/environments/test/listing-boundaries.test.ts"
+					]
+				},
+				{
+					"behavior": "SSH host identity and bootstrap behavior",
+					"tests": [
+						"packages/environments/test/host-keys.test.ts",
+						"packages/environments/test/ssh-bootstrap.test.ts",
+						"packages/environments/test/ssh-arguments.test.ts",
+						"packages/environments/test/startup-pipe-failure.test.ts"
+					]
+				},
+				{
+					"behavior": "terminal-session background jobs and natural-exit cleanup",
+					"tests": ["packages/environments/test/session-process-cleanup.test.ts"]
+				}
+			]
+		}
+	],
+	"separateChecks": [
+		{
+			"name": "Behavior report validation",
+			"command": "npm run test:tooling"
+		},
+		{
+			"name": "Rust daemon",
+			"command": "cargo test --locked --manifest-path packages/environments/daemon/Cargo.toml"
+		},
+		{
+			"name": "Durable Object runtime",
+			"command": "npm run test:workers"
+		},
+		{
+			"name": "Disposable remote environment",
+			"command": "node packages/environments/test/remote-acceptance.ts '<JSON command array>' /bin/sh"
+		},
+		{
+			"name": "Installed archives",
+			"command": "npm run verify"
+		}
+	],
+	"unverified": [
+		"Live provider/model operation and interactive OAuth acceptance require credentials and explicit runs.",
+		"Android x64 emulator checks cover API 24 and 36. Arm64 device execution and other Android versions require separate acceptance runs.",
+		"Remote SSH acceptance is opt-in and requires a disposable host and trusted connection configuration.",
+		"Coverage measures runtime TypeScript, including instrumented Node child processes. Type-only declarations, Rust, WebAssembly, and JavaScript inside the QuickJS prelude are outside these percentages."
+	]
+}

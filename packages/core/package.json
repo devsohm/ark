@@ -1,0 +1,477 @@
+{
+	"name": "@ark/core",
+	"version": "0.1.0-rc.1",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"description": "Shared contexts, JSON revisions, observations, schemas, Store and SQLite adapters.",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"source": "./src/index.ts",
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./context": {
+			"source": "./src/context/index.ts",
+			"types": "./dist/context/index.d.ts",
+			"import": "./dist/context/index.js"
+		},
+		"./json": {
+			"source": "./src/json.ts",
+			"types": "./dist/json.d.ts",
+			"import": "./dist/json.js"
+		},
+		"./json-changes": {
+			"source": "./src/json-changes/index.ts",
+			"types": "./dist/json-changes/index.d.ts",
+			"import": "./dist/json-changes/index.js"
+		},
+		"./watch": {
+			"source": "./src/watch.ts",
+			"types": "./dist/watch.d.ts",
+			"import": "./dist/watch.js"
+		},
+		"./observation": {
+			"source": "./src/observation.ts",
+			"types": "./dist/observation.d.ts",
+			"import": "./dist/observation.js"
+		},
+		"./output": {
+			"source": "./src/output.ts",
+			"types": "./dist/output.d.ts",
+			"import": "./dist/output.js"
+		},
+		"./sqlite": {
+			"source": "./src/sqlite/index.ts",
+			"types": "./dist/sqlite/index.d.ts",
+			"import": "./dist/sqlite/index.js"
+		},
+		"./sqlite/node": {
+			"source": "./src/sqlite/node.ts",
+			"types": "./dist/sqlite/node.d.ts",
+			"import": "./dist/sqlite/node.js"
+		},
+		"./sqlite/cloudflare": {
+			"source": "./src/sqlite/cloudflare.ts",
+			"types": "./dist/sqlite/cloudflare.d.ts",
+			"import": "./dist/sqlite/cloudflare.js"
+		},
+		"./store/outbox": {
+			"source": "./src/store/outbox.ts",
+			"types": "./dist/store/outbox.d.ts",
+			"import": "./dist/store/outbox.js"
+		},
+		"./store/catalog": {
+			"source": "./src/store/catalog.ts",
+			"types": "./dist/store/catalog.d.ts",
+			"import": "./dist/store/catalog.js"
+		},
+		"./store/step": {
+			"source": "./src/store/step.ts",
+			"types": "./dist/store/step.d.ts",
+			"import": "./dist/store/step.js"
+		},
+		"./contracts/fingerprint": {
+			"source": "./src/contracts/fingerprint.ts",
+			"types": "./dist/contracts/fingerprint.d.ts",
+			"import": "./dist/contracts/fingerprint.js"
+		},
+		"./contracts/grant-cache": {
+			"source": "./src/contracts/grant-cache.ts",
+			"types": "./dist/contracts/grant-cache.d.ts",
+			"import": "./dist/contracts/grant-cache.js"
+		},
+		"./contracts/history": {
+			"source": "./src/contracts/history.ts",
+			"types": "./dist/contracts/history.d.ts",
+			"import": "./dist/contracts/history.js"
+		},
+		"./store/column-set": {
+			"source": "./src/store/column-set.ts",
+			"types": "./dist/store/column-set.d.ts",
+			"import": "./dist/store/column-set.js"
+		},
+		"./state/batch": {
+			"source": "./src/state/batch.ts",
+			"types": "./dist/state/batch.d.ts",
+			"import": "./dist/state/batch.js"
+		},
+		"./store/import-migration": {
+			"source": "./src/store/import-migration.ts",
+			"types": "./dist/store/import-migration.d.ts",
+			"import": "./dist/store/import-migration.js"
+		},
+		"./store/schema": {
+			"source": "./src/store/schema.ts",
+			"types": "./dist/store/schema.d.ts",
+			"import": "./dist/store/schema.js"
+		},
+		"./store/table-writes": {
+			"source": "./src/store/table-writes.ts",
+			"types": "./dist/store/table-writes.d.ts",
+			"import": "./dist/store/table-writes.js"
+		},
+		"./data/failure": {
+			"source": "./src/data/failure.ts",
+			"types": "./dist/data/failure.d.ts",
+			"import": "./dist/data/failure.js"
+		},
+		"./contracts/message": {
+			"source": "./src/contracts/message.ts",
+			"types": "./dist/contracts/message.d.ts",
+			"import": "./dist/contracts/message.js"
+		},
+		"./store/adapter": {
+			"source": "./src/store/adapter.ts",
+			"types": "./dist/store/adapter.d.ts",
+			"import": "./dist/store/adapter.js"
+		},
+		"./data/principal": {
+			"source": "./src/data/principal.ts",
+			"types": "./dist/data/principal.d.ts",
+			"import": "./dist/data/principal.js"
+		},
+		"./store/table-evolve": {
+			"source": "./src/store/table-evolve.ts",
+			"types": "./dist/store/table-evolve.d.ts",
+			"import": "./dist/store/table-evolve.js"
+		},
+		"./store/writes": {
+			"source": "./src/store/writes.ts",
+			"types": "./dist/store/writes.d.ts",
+			"import": "./dist/store/writes.js"
+		},
+		"./store/query": {
+			"source": "./src/store/query.ts",
+			"types": "./dist/store/query.d.ts",
+			"import": "./dist/store/query.js"
+		},
+		"./store/json-column": {
+			"source": "./src/store/json-column.ts",
+			"types": "./dist/store/json-column.d.ts",
+			"import": "./dist/store/json-column.js"
+		},
+		"./store/claims": {
+			"source": "./src/store/claims.ts",
+			"types": "./dist/store/claims.d.ts",
+			"import": "./dist/store/claims.js"
+		},
+		"./state/native-source": {
+			"source": "./src/state/native-source.ts",
+			"types": "./dist/state/native-source.d.ts",
+			"import": "./dist/state/native-source.js"
+		},
+		"./store/sql": {
+			"source": "./src/store/sql.ts",
+			"types": "./dist/store/sql.d.ts",
+			"import": "./dist/store/sql.js"
+		},
+		"./store/shared-read": {
+			"source": "./src/store/shared-read.ts",
+			"types": "./dist/store/shared-read.d.ts",
+			"import": "./dist/store/shared-read.js"
+		},
+		"./data/params": {
+			"source": "./src/data/params.ts",
+			"types": "./dist/data/params.d.ts",
+			"import": "./dist/data/params.js"
+		},
+		"./store/read": {
+			"source": "./src/store/read.ts",
+			"types": "./dist/store/read.d.ts",
+			"import": "./dist/store/read.js"
+		},
+		"./contracts/names": {
+			"source": "./src/contracts/names.ts",
+			"types": "./dist/contracts/names.d.ts",
+			"import": "./dist/contracts/names.js"
+		},
+		"./store/jsonl": {
+			"source": "./src/store/jsonl.ts",
+			"types": "./dist/store/jsonl.d.ts",
+			"import": "./dist/store/jsonl.js"
+		},
+		"./store/table-migration": {
+			"source": "./src/store/table-migration.ts",
+			"types": "./dist/store/table-migration.d.ts",
+			"import": "./dist/store/table-migration.js"
+		},
+		"./telemetry/instrumentation": {
+			"source": "./src/telemetry/instrumentation.ts",
+			"types": "./dist/telemetry/instrumentation.d.ts",
+			"import": "./dist/telemetry/instrumentation.js"
+		},
+		"./store/refusal": {
+			"source": "./src/store/refusal.ts",
+			"types": "./dist/store/refusal.d.ts",
+			"import": "./dist/store/refusal.js"
+		},
+		"./store/host-column": {
+			"source": "./src/store/host-column.ts",
+			"types": "./dist/store/host-column.d.ts",
+			"import": "./dist/store/host-column.js"
+		},
+		"./data/errors": {
+			"source": "./src/data/errors.ts",
+			"types": "./dist/data/errors.d.ts",
+			"import": "./dist/data/errors.js"
+		},
+		"./store/skip": {
+			"source": "./src/store/skip.ts",
+			"types": "./dist/store/skip.d.ts",
+			"import": "./dist/store/skip.js"
+		},
+		"./contracts/contract": {
+			"source": "./src/contracts/contract.ts",
+			"types": "./dist/contracts/contract.d.ts",
+			"import": "./dist/contracts/contract.js"
+		},
+		"./store/archive": {
+			"source": "./src/store/archive.ts",
+			"types": "./dist/store/archive.d.ts",
+			"import": "./dist/store/archive.js"
+		},
+		"./contracts/internal": {
+			"source": "./src/contracts/internal.ts",
+			"types": "./dist/contracts/internal.d.ts",
+			"import": "./dist/contracts/internal.js"
+		},
+		"./state/framed": {
+			"source": "./src/state/framed.ts",
+			"types": "./dist/state/framed.d.ts",
+			"import": "./dist/state/framed.js"
+		},
+		"./store/expression": {
+			"source": "./src/store/expression.ts",
+			"types": "./dist/store/expression.d.ts",
+			"import": "./dist/store/expression.js"
+		},
+		"./store/import": {
+			"source": "./src/store/import.ts",
+			"types": "./dist/store/import.d.ts",
+			"import": "./dist/store/import.js"
+		},
+		"./contracts/declare": {
+			"source": "./src/contracts/declare.ts",
+			"types": "./dist/contracts/declare.d.ts",
+			"import": "./dist/contracts/declare.js"
+		},
+		"./state": {
+			"source": "./src/state/index.ts",
+			"types": "./dist/state/index.d.ts",
+			"import": "./dist/state/index.js"
+		},
+		"./data/internal": {
+			"source": "./src/data/internal.ts",
+			"types": "./dist/data/internal.d.ts",
+			"import": "./dist/data/internal.js"
+		},
+		"./data/args": {
+			"source": "./src/data/args.ts",
+			"types": "./dist/data/args.d.ts",
+			"import": "./dist/data/args.js"
+		},
+		"./store/apply-batch": {
+			"source": "./src/store/apply-batch.ts",
+			"types": "./dist/store/apply-batch.d.ts",
+			"import": "./dist/store/apply-batch.js"
+		},
+		"./data": {
+			"source": "./src/data/index.ts",
+			"types": "./dist/data/index.d.ts",
+			"import": "./dist/data/index.js"
+		},
+		"./store/host-data": {
+			"source": "./src/store/host-data.ts",
+			"types": "./dist/store/host-data.d.ts",
+			"import": "./dist/store/host-data.js"
+		},
+		"./contracts/params": {
+			"source": "./src/contracts/params.ts",
+			"types": "./dist/contracts/params.d.ts",
+			"import": "./dist/contracts/params.js"
+		},
+		"./store/allocator": {
+			"source": "./src/store/allocator.ts",
+			"types": "./dist/store/allocator.d.ts",
+			"import": "./dist/store/allocator.js"
+		},
+		"./contracts/evolve": {
+			"source": "./src/contracts/evolve.ts",
+			"types": "./dist/contracts/evolve.d.ts",
+			"import": "./dist/contracts/evolve.js"
+		},
+		"./store/open-query": {
+			"source": "./src/store/open-query.ts",
+			"types": "./dist/store/open-query.d.ts",
+			"import": "./dist/store/open-query.js"
+		},
+		"./store/read-index": {
+			"source": "./src/store/read-index.ts",
+			"types": "./dist/store/read-index.d.ts",
+			"import": "./dist/store/read-index.js"
+		},
+		"./store/evaluate": {
+			"source": "./src/store/evaluate.ts",
+			"types": "./dist/store/evaluate.d.ts",
+			"import": "./dist/store/evaluate.js"
+		},
+		"./contracts/snapshot": {
+			"source": "./src/contracts/snapshot.ts",
+			"types": "./dist/contracts/snapshot.d.ts",
+			"import": "./dist/contracts/snapshot.js"
+		},
+		"./store/table": {
+			"source": "./src/store/table.ts",
+			"types": "./dist/store/table.d.ts",
+			"import": "./dist/store/table.js"
+		},
+		"./store/backend": {
+			"source": "./src/store/backend.ts",
+			"types": "./dist/store/backend.d.ts",
+			"import": "./dist/store/backend.js"
+		},
+		"./state/writable": {
+			"source": "./src/state/writable.ts",
+			"types": "./dist/state/writable.d.ts",
+			"import": "./dist/state/writable.js"
+		},
+		"./contracts/host-kind": {
+			"source": "./src/contracts/host-kind.ts",
+			"types": "./dist/contracts/host-kind.d.ts",
+			"import": "./dist/contracts/host-kind.js"
+		},
+		"./store/table-changes": {
+			"source": "./src/store/table-changes.ts",
+			"types": "./dist/store/table-changes.d.ts",
+			"import": "./dist/store/table-changes.js"
+		},
+		"./store/columns": {
+			"source": "./src/store/columns.ts",
+			"types": "./dist/store/columns.d.ts",
+			"import": "./dist/store/columns.js"
+		},
+		"./state/watchable": {
+			"source": "./src/state/watchable.ts",
+			"types": "./dist/state/watchable.d.ts",
+			"import": "./dist/state/watchable.js"
+		},
+		"./store/applier": {
+			"source": "./src/store/applier.ts",
+			"types": "./dist/store/applier.d.ts",
+			"import": "./dist/store/applier.js"
+		},
+		"./store/text": {
+			"source": "./src/store/text.ts",
+			"types": "./dist/store/text.d.ts",
+			"import": "./dist/store/text.js"
+		},
+		"./data/validator": {
+			"source": "./src/data/validator.ts",
+			"types": "./dist/data/validator.d.ts",
+			"import": "./dist/data/validator.js"
+		},
+		"./store/export": {
+			"source": "./src/store/export.ts",
+			"types": "./dist/store/export.d.ts",
+			"import": "./dist/store/export.js"
+		},
+		"./contracts/schema": {
+			"source": "./src/contracts/schema.ts",
+			"types": "./dist/contracts/schema.d.ts",
+			"import": "./dist/contracts/schema.js"
+		},
+		"./store/reads": {
+			"source": "./src/store/reads.ts",
+			"types": "./dist/store/reads.d.ts",
+			"import": "./dist/store/reads.js"
+		},
+		"./store": {
+			"source": "./src/store/index.ts",
+			"types": "./dist/store/index.d.ts",
+			"import": "./dist/store/index.js"
+		},
+		"./store/table-handle": {
+			"source": "./src/store/table-handle.ts",
+			"types": "./dist/store/table-handle.d.ts",
+			"import": "./dist/store/table-handle.js"
+		},
+		"./contracts": {
+			"source": "./src/contracts/index.ts",
+			"types": "./dist/contracts/index.d.ts",
+			"import": "./dist/contracts/index.js"
+		},
+		"./store/page": {
+			"source": "./src/store/page.ts",
+			"types": "./dist/store/page.d.ts",
+			"import": "./dist/store/page.js"
+		},
+		"./store/live-query": {
+			"source": "./src/store/live-query.ts",
+			"types": "./dist/store/live-query.d.ts",
+			"import": "./dist/store/live-query.js"
+		},
+		"./contracts/accepts": {
+			"source": "./src/contracts/accepts.ts",
+			"types": "./dist/contracts/accepts.d.ts",
+			"import": "./dist/contracts/accepts.js"
+		},
+		"./state/internal": {
+			"source": "./src/state/internal.ts",
+			"types": "./dist/state/internal.d.ts",
+			"import": "./dist/state/internal.js"
+		},
+		"./store/engine": {
+			"source": "./src/store/engine.ts",
+			"types": "./dist/store/engine.d.ts",
+			"import": "./dist/store/engine.js"
+		},
+		"./store/table-history": {
+			"source": "./src/store/table-history.ts",
+			"types": "./dist/store/table-history.d.ts",
+			"import": "./dist/store/table-history.js"
+		},
+		"./store/store": {
+			"source": "./src/store/store.ts",
+			"types": "./dist/store/store.d.ts",
+			"import": "./dist/store/store.js"
+		},
+		"./state/derive": {
+			"source": "./src/state/derive.ts",
+			"types": "./dist/state/derive.d.ts",
+			"import": "./dist/state/derive.js"
+		},
+		"./store/read-plan": {
+			"source": "./src/store/read-plan.ts",
+			"types": "./dist/store/read-plan.d.ts",
+			"import": "./dist/store/read-plan.js"
+		},
+		"./store/rows": {
+			"source": "./src/store/rows.ts",
+			"types": "./dist/store/rows.d.ts",
+			"import": "./dist/store/rows.js"
+		},
+		"./store/decoded-rows": {
+			"source": "./src/store/decoded-rows.ts",
+			"types": "./dist/store/decoded-rows.d.ts",
+			"import": "./dist/store/decoded-rows.js"
+		}
+	},
+	"files": [
+		"dist",
+		"docs",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@ark/telemetry": "0.1.0-rc.1",
+		"typebox": "1.4.7"
+	},
+	"engines": {
+		"node": ">=22.19.0"
+	}
+}
